@@ -16,6 +16,8 @@ for the right reasons.
 
 **Video:** [What it does, in 45 seconds](https://www.youtube.com/watch?v=Dee384n2h5w)
 
+The [project page](https://stoatworks-labs.com/software/old-cathode/) has the downloads, the [user guide](https://stoatworks-labs.com/software/old-cathode/guide/) and the video.
+
 ![Broadcast NTSC on a shadow-mask tube](docs/broadcast.jpg)
 
 <sub>Broadcast NTSC, shadow mask. Dot crawl over the bars; the frequency sweep
