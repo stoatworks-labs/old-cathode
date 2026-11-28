@@ -330,15 +330,23 @@ Verified inside Resolume Arena 7.27.0 (macOS, Apple M4 Max, GL 4.1 Metal - 90.5)
 - **It's been run on real content in the host**, not just through the offline
   harness.
 
-Verified in Resolume Arena 7.29 on macOS (1.0.9):
+Verified in Resolume Arena 7.29 on macOS (1.0.9), with the universal build CI ships:
 
 - **All nine presets in Resolume's own menu are listed, and each recalls exactly the
   values asked for**, plugin's Preset control included (`arena_presets.py check`), and a
   contact sheet of all nine through Arena's own output looked right.
 
+Verified on Windows (1.0.9), Arena 7.27.1 on a VM with Mesa's software renderer, through
+the plugin-bench gate on the shipped `.dll`:
+
+- **It loads, registers as `OC01`, and all 40 controls match** name, order, type, range
+  and default. It renders, and 32 controls visibly move the picture; Source, Chroma
+  Bandwidth and Dot Crawl were inconclusive against the effect's own moving noise.
+- **All nine presets install and recall exactly** there too.
+
 Not verified:
 
-- **Windows and the universal macOS build have never been run**, only built.
+- **Windows on a real GPU.** The Windows run above was software rendering in a VM.
 - **The OpenFX build has run in one real host only**: Resolve Studio 21.1's
   Fusion page, where v1.0.8's fix rendered in a render job (2026-10-04). Never
   Resolve's Edit or Color page, Vegas, Nuke or Natron.

@@ -274,8 +274,10 @@ the averaging have got out of step in `decodeLine`.
   groups, the option dropdowns, and Arena's real texture sizes and
   premultiplication behaviour are all unconfirmed, and those are exactly what the
   offline harness cannot tell you about, because it supplies its own textures.
-- **The Windows build and the universal macOS build had never been run** before
-  1.0.9, only compiled. See section 6b and docs/NOTES.md for what 1.0.9's run covered.
+- **Windows on a real GPU.** 1.0.9 was the first run of the Windows build (Arena
+  7.27.1, VM, Mesa llvmpipe, via plugin-bench's gate: 9/9, 40 controls match, 32
+  move the picture, 3 inconclusive against the noise floor) and of the universal
+  macOS build (Arena 7.29). Neither is a real Windows GPU.
 - All performance figures come from one M4 Max, never from CI — hosted macOS
   runners have no GPU.
 

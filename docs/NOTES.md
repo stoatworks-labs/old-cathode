@@ -77,3 +77,8 @@ applies).
   build and was removed by hand.
 - `arena_presets.py check`: all nine listed and applied exactly, the plugin's Preset value
   included, so Arena applying a preset does not trip the "operator took over" rule.
+- **First Windows run** (the shipped 1.0.9 `.dll`, winlab, Arena 7.27.1, Mesa llvmpipe):
+  plugin-bench gate 9/9 with a new expectation file, 40 controls match, 32 move the picture
+  and Source, Chroma Bandwidth and Dot Crawl were inconclusive (noise floor 9.81 levels: the
+  effect's own snow and jitter). All nine presets recall exactly there. The universal macOS CI
+  build also ran in Arena 7.29 for the first time.
