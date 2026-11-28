@@ -81,16 +81,16 @@ trusting are in [Status](#status) and come from the offline harness in this repo
 
 ## Download
 
-**[v1.0.8](https://github.com/stoatworks-labs/old-cathode/releases/tag/v1.0.8)** — prebuilt for macOS, Windows and Linux. Pick your platform:
+**[v1.0.9](https://github.com/stoatworks-labs/old-cathode/releases/tag/v1.0.9)** — prebuilt for macOS, Windows and Linux. Pick your platform:
 
 <details>
 <summary><b>macOS</b> — Universal (Apple Silicon + Intel)</summary>
 
 | Build | Download | Size |
 | --- | --- | --- |
-| Universal (Apple Silicon + Intel) · .dmg disk image | [`old-cathode-1.0.8-macos-universal.dmg`](https://github.com/stoatworks-labs/old-cathode/releases/download/v1.0.8/old-cathode-1.0.8-macos-universal.dmg) | 225 KB |
-| Universal (Apple Silicon + Intel) · .zip archive | [`old-cathode-macos-universal.zip`](https://github.com/stoatworks-labs/old-cathode/releases/latest/download/old-cathode-macos-universal.zip) | 185 KB |
-| Universal (Apple Silicon + Intel) · .zip archive (OpenFX — Resolve, Vegas, Nuke) | [`old-cathode-ofx-macos-universal.zip`](https://github.com/stoatworks-labs/old-cathode/releases/latest/download/old-cathode-ofx-macos-universal.zip) | 292 KB |
+| Universal (Apple Silicon + Intel) · .dmg disk image | [`old-cathode-1.0.9-macos-universal.dmg`](https://github.com/stoatworks-labs/old-cathode/releases/download/v1.0.9/old-cathode-1.0.9-macos-universal.dmg) | 271 KB |
+| Universal (Apple Silicon + Intel) · .zip archive | [`old-cathode-macos-universal.zip`](https://github.com/stoatworks-labs/old-cathode/releases/latest/download/old-cathode-macos-universal.zip) | 223 KB |
+| Universal (Apple Silicon + Intel) · .zip archive (OpenFX — Resolve, Vegas, Nuke) | [`old-cathode-ofx-macos-universal.zip`](https://github.com/stoatworks-labs/old-cathode/releases/latest/download/old-cathode-ofx-macos-universal.zip) | 284 KB |
 
 </details>
 
@@ -99,8 +99,8 @@ trusting are in [Status](#status) and come from the offline harness in this repo
 
 | Build | Download | Size |
 | --- | --- | --- |
-| x64 · .exe installer | [`old-cathode-1.0.8-windows-x86_64-setup.exe`](https://github.com/stoatworks-labs/old-cathode/releases/download/v1.0.8/old-cathode-1.0.8-windows-x86_64-setup.exe) | 226 KB |
-| x64 · .zip archive | [`old-cathode-windows-x86_64.zip`](https://github.com/stoatworks-labs/old-cathode/releases/latest/download/old-cathode-windows-x86_64.zip) | 117 KB |
+| x64 · .exe installer | [`old-cathode-1.0.9-windows-x86_64-setup.exe`](https://github.com/stoatworks-labs/old-cathode/releases/download/v1.0.9/old-cathode-1.0.9-windows-x86_64-setup.exe) | 270 KB |
+| x64 · .zip archive | [`old-cathode-windows-x86_64.zip`](https://github.com/stoatworks-labs/old-cathode/releases/latest/download/old-cathode-windows-x86_64.zip) | 144 KB |
 | x64 · .zip archive (OpenFX — Resolve, Vegas, Nuke) | [`old-cathode-ofx-windows-x86_64.zip`](https://github.com/stoatworks-labs/old-cathode/releases/latest/download/old-cathode-ofx-windows-x86_64.zip) | 82 KB |
 
 </details>
