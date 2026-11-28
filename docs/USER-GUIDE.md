@@ -110,6 +110,41 @@ gaps; shadows do not.
 
 ---
 
+## Presets
+
+The **Preset** control at the bottom of the effect is the quickest way in. Each preset is a place
+the signal has been, not a random collection of slider positions:
+
+| Preset | The story |
+| --- | --- |
+| **Studio Monitor** | A production monitor fed by cable: sharp, stable, an aperture-grille tube with barely any curve. |
+| **Rooftop Aerial** | A living-room set on an aerial: a multipath ghost, a little snow, a curved shadow-mask tube. |
+| **Late-Night UHF** | The same set after midnight, on the fringe of the coverage area. |
+| **VHS, Good Copy** | Standard play, looked after: colour-under softness and the head-switch flag, nothing failing yet. |
+| **Rental Tape** | Six-hour mode, fourth owner: tracking noise, dropouts, a wandering vertical hold. |
+| **PAL Broadcast** | The 5.5 MHz system on a broadcast feed: sharper luma than NTSC. |
+| **Arcade Cabinet** | RGB into a slot-mask tube: no composite artefacts to speak of, everything is the tube. |
+| **Dying Tube** | The end of its emission: bloom, lag, hum and dark corners. |
+
+A preset sets the Signal, Sync and Tube controls and the screen shape. **Perspective and Zoom are
+yours**: where the viewer sits is your business, and a preset leaves them alone. Touch any control
+a preset set and the dropdown drops back to **Custom**: the sliders are the truth again.
+
+**Resolume's own preset menu** for the effect (the dropdown at the top of its panel) has the same
+eight and one more, **Black-and-White Set**: a monochrome receiver with no shadow mask, because
+black-and-white tubes didn't have one. In that menu the tape preset is spelled **VHS Good Copy**,
+because Resolume drops commas from preset names. Old Cathode writes them into
+`Documents/Resolume Arena/Presets/Video Effects/SW Old Cathode/` (or the Avenue equivalent) the
+first time Resolume loads it, before Resolume reads that folder, so they're there on the first
+launch with nothing to install.
+
+They're ordinary Resolume presets. Old Cathode only ever replaces one it wrote and you haven't
+touched: edit one and your version stays, delete one and it stays gone. Delete the whole
+`SW Old Cathode` folder to get them all back. To stop Old Cathode writing anything there, set the
+environment variable `STOATWORKS_ARENA_PRESETS=off`.
+
+---
+
 ## Compositing
 
 ![Perspective, curvature and vignette: the mask foreshortens with the glass.](perspective.jpg)
@@ -207,6 +242,8 @@ bar gives you a tape that stumbles on the downbeat.
 | **Reducing dot crawl softened my picture** | That is the notch filter, and it is the real trade. |
 | **Corners are cropped** | Curvature — as on a real tube. Reduce it or zoom out. |
 | **Black surround instead of transparency** | Something below in the composite. The effect itself outputs transparent outside the tube face. |
+| **The picture keeps rolling** | Vertical Hold is above 0. Late-Night UHF, Rental Tape and Dying Tube all set some on purpose. |
+| **No presets in Resolume's preset menu** | Resolume reads that folder at startup: restart it once after installing. Check `STOATWORKS_ARENA_PRESETS` isn't set to `off`. |
 
 ---
 

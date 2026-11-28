@@ -115,6 +115,16 @@ if ! shaders_compile; then
 	failures=$(( failures + 1 ))
 fi
 
+#---------------------------------------------------------------------------
+# Resolume's own preset menu is generated from the same table as the plugin's
+# Preset control. Edit a row of source/Presets.h without regenerating and the
+# two dropdowns recall different looks under one name.
+#
+step "arena presets: presets/arena.json agrees with source/Presets.h"
+if ! python3 tools/arena_presets_table.py --check; then
+	failures=$(( failures + 1 ))
+fi
+
 printf '\n'
 if [ "$failures" -eq 0 ]; then
 	printf '\033[32mall checks passed\033[0m\n'

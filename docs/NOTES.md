@@ -61,3 +61,19 @@ Related: [resolume luma keyer](https://github.com/stoatworks-labs/resolume-luma-
 pattern came from there), [resolume ofx bridge](https://github.com/stoatworks-labs/resolume-ofx-bridge/blob/main/docs/NOTES.md) (`resolume-ofx-bridge`),
 [ffgl sdk bugs](https://github.com/stoatworks-labs/fleet-notes/blob/main/notes/reference_ffgl_sdk_bugs.md), **disclaimer scope** (working-practice note, kept in Claude memory) (AI disclaimer
 applies).
+
+## 2026-11-28: Arena-native presets (1.0.9)
+
+- Nine presets in Resolume's own menu via the fleet kit (third plugin after Porthole and
+  Luma Key): the eight from `Presets.h`, generated into `presets/arena.json` by reading the
+  table, plus **Black-and-White Set** (Saturation 0, Mask None, more curve and vignette), picked
+  from three candidates on a contact sheet in Arena 7.29. The two rougher candidates had a little
+  Vertical Hold and were caught mid-roll; the clean one had none.
+- **Arena drops commas from preset names.** "VHS, Good Copy.xml" listed as "VHS Good Copy", so
+  `check` could not find it. The Arena preset is named without the comma; the kit's `build` now
+  refuses one.
+- The kit's installer never deletes a file it wrote, so a renamed preset would leave the old one
+  behind on anyone's machine that had it. The comma version only ever existed on this Mac's dev
+  build and was removed by hand.
+- `arena_presets.py check`: all nine listed and applied exactly, the plugin's Preset value
+  included, so Arena applying a preset does not trip the "operator took over" rule.

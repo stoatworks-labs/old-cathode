@@ -4,6 +4,7 @@
 //this one out (SDK b1afaf9), so it has to be reached for by hand.
 #include <ffglex/FFGLScopedFBOBinding.h>
 
+#include "ArenaPresets.h"
 #include "Diag.h"
 #include "Shaders.h"
 #include "Standards.h"
@@ -186,6 +187,13 @@ OldCathode::OldCathode() :
 	FFGLLog::LogToHost( "Created Old Cathode effect" );
 
 	diag::init();
+
+	// Write this plugin's Arena-native presets into Resolume's own Presets
+	// folder, once per process, and only inside Arena or Avenue. Here and not
+	// in InitGL: the SDK builds a prototype instance when the plugin loads,
+	// which is before Arena lists its presets, so they appear on the first
+	// launch. Keeps an operator's edits and deletions. See ArenaPresets.h.
+	stoatworks::arena_presets::installBundled( &diag::info );
 }
 
 /// Frames that must agree before the host's clock unit is settled.

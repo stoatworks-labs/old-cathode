@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Black-and-White Set",
+    "params": {
+      "System": "NTSC",
+      "Source": "Broadcast",
+      "Luma Bandwidth": 0.85,
+      "Chroma Bandwidth": 0.5,
+      "Saturation": 0.0,
+      "Tint": 0.5,
+      "Dot Crawl": 0.0,
+      "Ghosting": 0.1,
+      "Ghost Delay": 0.4,
+      "Noise": 0.12,
+      "Dropouts": 0.0,
+      "Interference": 0.0,
+      "Vertical Hold": 0.0,
+      "Jitter": 0.1,
+      "Tracking": 0.0,
+      "Head Switch": 0.0,
+      "Hum": 0.05,
+      "Interlace": false,
+      "Mask Pattern": "None",
+      "Mask Pitch": 0.35,
+      "Mask Strength": 0.0,
+      "Scanlines": 0.55,
+      "Beam Bloom": 0.55,
+      "Persistence": 0.25,
+      "Halation": 0.35,
+      "Brightness": 0.5,
+      "Contrast": 0.55,
+      "Curvature": 0.35,
+      "Corner Radius": 0.25,
+      "Vignette": 0.4,
+      "Preset": "Custom"
+    }
+  }
+]

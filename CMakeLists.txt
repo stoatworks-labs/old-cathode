@@ -77,12 +77,19 @@ add_library(oldcathode_core OBJECT
     source/shaders/Tube.cpp
     source/OldCathode.h
     source/OldCathode.cpp
+    source/ArenaPresets.h
+    source/ArenaPresets.cpp
 )
 
 target_include_directories(oldcathode_core PUBLIC source)
 target_link_libraries(oldcathode_core PUBLIC ffgl::sdk)
 target_compile_definitions(oldcathode_core PUBLIC OLDCATHODE_VERSION="${PROJECT_VERSION}")
 set_target_properties(oldcathode_core PROPERTIES POSITION_INDEPENDENT_CODE ON)
+
+# Arena-native presets: presets/arena/ is compiled in, and the plugin writes it
+# into Resolume's Presets folder on first load. See source/ArenaPresets.h.
+include(cmake/ArenaPresets.cmake)
+arena_presets_embed(oldcathode_core "${CMAKE_CURRENT_SOURCE_DIR}/presets/arena" OC01)
 
 # On Windows/Linux the SDK headers we include pull in <GL/glew.h>. The SDK links
 # GLEW privately, so consumers need it too for the include path (and for the

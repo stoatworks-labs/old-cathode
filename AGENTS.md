@@ -274,8 +274,8 @@ the averaging have got out of step in `decodeLine`.
   groups, the option dropdowns, and Arena's real texture sizes and
   premultiplication behaviour are all unconfirmed, and those are exactly what the
   offline harness cannot tell you about, because it supplies its own textures.
-- **The Windows build and the universal macOS build have never been run**, only
-  compiled.
+- **The Windows build and the universal macOS build had never been run** before
+  1.0.9, only compiled. See section 6b and docs/NOTES.md for what 1.0.9's run covered.
 - All performance figures come from one M4 Max, never from CI — hosted macOS
   runners have no GPU.
 
@@ -427,6 +427,33 @@ boolean and preset values for it must be 0 or 1.
 Verified by rendering a preset and its hand-set equivalent through the offline
 harness and `ofxprobe --edit` (which delivers the set as a real user edit,
 with `kOfxActionInstanceChanged`) and comparing byte-for-byte.
+
+### Arena-native presets (1.0.9)
+
+The same table also reaches **Resolume's own preset menu**, written by the plugin
+itself the first time Arena or Avenue loads it. The machinery is the fleet kit in
+`stoatworks-backend/resolume-presets/` (its README is the reference):
+
+- `source/ArenaPresets.{h,cpp}` and `cmake/ArenaPresets.cmake` are **vendored**.
+  Fix them in the backend and re-run its `sync.sh <worktree>`.
+- `presets/arena.json` is **generated from `source/Presets.h`** by
+  `tools/arena_presets_table.py` (the eight factory rows, each also setting the
+  plugin's own Preset choice to its name, so the two dropdowns agree), plus the
+  Arena-only looks in `presets/arena-extra.json`: **Black-and-White Set**, whose
+  Preset is Custom. `keep` is Perspective X/Y and Zoom, the same framing rule as above.
+  `presets/arena-schema.json` is harvested from Arena; `presets/arena/**.xml` is
+  built and **committed**, and CMake compiles it into `oldcathode_core`.
+- **Change a row in `Presets.h` and regenerate**: `tools/arena_presets_table.py`,
+  then `arena_presets.py build <worktree>`. Otherwise the Arena menu goes on
+  recalling the old values while the plugin's own dropdown applies the new ones.
+  `tools/verify.sh` fails when `arena.json` is stale against the table (it can't
+  see the XML, which needs the backend tool to build).
+- **Arena drops commas from preset names**, so the Arena file for "VHS, Good Copy"
+  is `VHS Good Copy.xml` while its Preset value keeps the comma. The kit's `build`
+  now refuses a comma rather than ship a preset nothing can find by name.
+- Applying an Arena preset sets every covered control *and* Preset in one go; the
+  `hostValues[]` logic above sees the covered values match the preset and leaves it
+  selected. `arena_presets.py check` confirms that, Preset value included.
 
 ## Notes
 

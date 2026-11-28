@@ -198,6 +198,43 @@ which is also the order the picture travels in.
 Outside the tube face the effect outputs **transparent**, not black, so you can
 composite a television over whatever is on the layer below.
 
+### Preset
+
+At the bottom of the effect. Each one is a place the signal has been, and sets the
+Signal, Sync and Tube controls and the screen shape; Perspective and Zoom are yours
+and a preset leaves them alone. Touch a control it set and the dropdown drops back to
+**Custom**.
+
+| Preset | The story |
+| --- | --- |
+| **Studio Monitor** | A production monitor fed by cable: sharp, stable, an aperture-grille tube with barely any curve. |
+| **Rooftop Aerial** | A living-room set on an aerial: a multipath ghost, a little snow, a curved shadow-mask tube. |
+| **Late-Night UHF** | The same set after midnight, on the fringe of the coverage area. |
+| **VHS, Good Copy** | Standard play, looked after: colour-under softness and the head-switch flag, nothing failing yet. |
+| **Rental Tape** | Six-hour mode, fourth owner: tracking noise, dropouts, a wandering vertical hold. |
+| **PAL Broadcast** | The 5.5 MHz system on a broadcast feed: sharper luma than NTSC. |
+| **Arcade Cabinet** | RGB into a slot-mask tube: no composite artefacts to speak of, everything is the tube. |
+| **Dying Tube** | The end of its emission: bloom, lag, hum and dark corners. |
+
+## Presets in Resolume's own menu
+
+Resolume's preset menu for the effect (the dropdown at the top of its panel) carries
+the same eight, plus one of its own: **Black-and-White Set**, a monochrome receiver
+with no shadow mask, the way black-and-white tubes were made. The eight set the
+plugin's Preset control to match, so the two dropdowns agree. In that menu the tape
+one is spelled **VHS Good Copy**: Resolume drops commas from preset names.
+
+There is nothing to install. The first time Arena or Avenue loads the plugin it writes
+them into `Documents/Resolume Arena/Presets/Video Effects/SW Old Cathode/`, before
+Resolume reads that folder, so they're there on the first launch. They're ordinary
+Resolume presets: the plugin only ever replaces one it wrote and you haven't changed,
+so an edited preset keeps your edit and a deleted one stays deleted. Delete the whole
+folder to get them all back, or set `STOATWORKS_ARENA_PRESETS=off` to stop the plugin
+writing anything. None of them store Perspective or Zoom.
+
+The preset XML is committed under `presets/arena/` and compiled into the plugin. Its
+source is `presets/arena.json`, built by `stoatworks-backend/resolume-presets`.
+
 ## Install
 
 Drop the plugin into Resolume's plugin folder and restart it:
@@ -292,6 +329,12 @@ Verified inside Resolume Arena 7.27.0 (macOS, Apple M4 Max, GL 4.1 Metal - 90.5)
   `Video Effects`, description intact.
 - **It's been run on real content in the host**, not just through the offline
   harness.
+
+Verified in Resolume Arena 7.29 on macOS (1.0.9):
+
+- **All nine presets in Resolume's own menu are listed, and each recalls exactly the
+  values asked for**, plugin's Preset control included (`arena_presets.py check`), and a
+  contact sheet of all nine through Arena's own output looked right.
 
 Not verified:
 
